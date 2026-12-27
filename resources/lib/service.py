@@ -53,7 +53,6 @@ class Service(Common):
                     xbmc.executebuiltin('Container.Refresh')
                 check_interval = max(min(dt), self.MIN_INTERVAL)
             monitor.waitForAbort(check_interval)
-        self.httpd.shutdown()
         # スレッドのDBインスタンスを終了
         db.conn.close()
         # 監視終了を通知
